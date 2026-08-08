@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrainScan AI | Brain MRI Classification</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="/" class="brand">
+        <img src="{{ url_for('static', filename='images/BrainScan_LoGo.png') }}" alt="BrainScan AI Logo">
+        <span>BrainScan AI</span>
+    </a>
+    <span class="nav-label">Brain MRI Classification</span>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">DEEP LEARNING • MRI ANALYSIS</p>
+
+            <h1>Brain Tumor MRI<br>Classification</h1>
+
+            <p class="hero-text">
+                Upload a brain MRI image and let our deep learning
+                model classify it into one of four categories:
+                Glioma, Meningioma, Pituitary, or No Tumor.
+            </p>
+        </div>
+
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='images/brain.svg') }}" alt="AI Brain">
+        </div>
+    </section>
+
+    <!-- UPLOAD -->
+    <section class="upload-section" id="upload">
+
+        <div class="upload-card">
+
+            <h2>Upload MRI Image</h2>
+
+            <p class="upload-subtitle">
+                Select a JPG, JPEG, or PNG brain MRI image.
+            </p>
+
+            <form action="{{ url_for('predict') }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  id="uploadForm">
+
+                <label for="fileInput" class="upload-box">
+
+                    <img id="uploadIcon"
+                         src="{{ url_for('static', filename='images/upload.svg') }}"
+                         alt="Upload MRI">
+
+                    <h3 id="uploadTitle">Choose MRI Image</h3>
+
+                    <p id="uploadText">
+                        Click here to browse your computer
+                    </p>
+
+                    <img id="preview"
+                         src=""
+                         alt="MRI Preview">
+
+                </label>
+
+                <input type="file"
+                       id="fileInput"
+                       name="file"
+                       accept=".jpg,.jpeg,.png"
+                       required>
+
+                {% if error %}
+                <p class="error">{{ error }}</p>
+                {% endif %}
+
+                <button type="submit" id="analyzeBtn">
+                    Analyze MRI
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+
+        <div class="about-content">
+
+            <p class="section-label">ABOUT BRAINSCAN AI</p>
+
+            <h2>AI-assisted MRI classification</h2>
+
+            <p>
+                BrainScan AI is a deep learning application developed
+                using TensorFlow and MobileNetV2 to classify brain MRI
+                images into four categories.
+            </p>
+
+            <div class="classes">
+
+                <span>Glioma</span>
+                <span>Meningioma</span>
+                <span>No Tumor</span>
+                <span>Pituitary</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DISCLAIMER -->
+    <section class="disclaimer">
+
+        <div>
+            <h2>Medical Disclaimer</h2>
+
+            <p>
+                This application is developed for educational and
+                research purposes only. AI predictions should not
+                be considered a medical diagnosis or a replacement
+                for professional medical evaluation.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-brand">
+        <img src="{{ url_for('static', filename='images/BrainScan_LoGo.png') }}"
+             alt="BrainScan AI Logo">
+        <span>BrainScan AI</span>
+    </div>
+
+    <p>
+        Brain Tumor MRI Classification using Deep Learning
+    </p>
+
+    <p class="copyright">
+        © 2026 BrainScan AI. All Rights Reserved.
+    </p>
+</footer>
+
+<script src="{{ url_for('static', filename='upload.js') }}"></script>
+
+</body>
+</html>

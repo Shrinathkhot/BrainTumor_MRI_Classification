@@ -1,0 +1,744 @@
+/* ==============================
+   RESET
+============================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#0787d1;
+    --primary-dark:#0567a8;
+    --cyan:#19b9d2;
+    --green:#4fd36b;
+    --dark:#0b1b2b;
+    --text:#526274;
+    --light:#f5f9fc;
+    --border:#dce8ef;
+    --white:#ffffff;
+    --error:#dc3545;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--light);
+    color:var(--dark);
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+/* ==============================
+   NAVBAR
+============================== */
+
+.navbar{
+    width:100%;
+    min-height:78px;
+    padding:12px 7%;
+    background:var(--white);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--dark);
+    font-size:21px;
+    font-weight:700;
+}
+
+.brand img{
+    width:50px;
+    height:50px;
+    object-fit:contain;
+}
+
+.nav-label{
+    color:var(--text);
+    font-size:14px;
+}
+
+/* ==============================
+   HERO
+============================== */
+
+.hero{
+    max-width:1150px;
+    margin:auto;
+    min-height:420px;
+    padding:65px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.eyebrow,
+.section-label{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1.4px;
+    margin-bottom:12px;
+}
+
+.hero h1{
+    font-size:48px;
+    line-height:1.15;
+    margin-bottom:20px;
+    color:var(--dark);
+}
+
+.hero-text{
+    max-width:620px;
+    color:var(--text);
+    font-size:17px;
+    line-height:1.8;
+}
+
+.hero-image{
+    width:330px;
+    display:flex;
+    justify-content:center;
+}
+
+.hero-image img{
+    width:280px;
+    height:280px;
+    object-fit:contain;
+}
+
+/* ==============================
+   UPLOAD SECTION
+============================== */
+
+.upload-section{
+    padding:65px 20px;
+    background:var(--white);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+
+.upload-card{
+    width:100%;
+    max-width:650px;
+    margin:auto;
+    padding:38px;
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:14px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(11,27,43,.06);
+}
+
+.upload-card h2{
+    font-size:28px;
+    margin-bottom:7px;
+}
+
+.upload-subtitle{
+    color:var(--text);
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+.upload-box{
+    min-height:250px;
+    padding:30px 20px;
+    border:2px dashed #9ed9ed;
+    border-radius:12px;
+    background:#f8fcfe;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:.2s ease;
+}
+
+.upload-box:hover{
+    border-color:var(--primary);
+    background:#f1faff;
+}
+
+.upload-box.dragging{
+    border-color:var(--primary);
+    background:#eaf8fc;
+    transform:scale(1.01);
+}
+
+.upload-box img{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+    margin-bottom:15px;
+}
+
+.upload-box h3{
+    font-size:19px;
+    color:var(--dark);
+    margin-bottom:5px;
+}
+
+.upload-box p{
+    color:var(--text);
+    font-size:14px;
+}
+
+#fileInput{
+    display:none;
+}
+
+#preview{
+    display:none;
+    width:200px;
+    height:200px;
+    object-fit:contain;
+    border-radius:10px;
+    border:1px solid var(--border);
+    margin-bottom:15px;
+}
+
+#preview.show{
+    display:block;
+}
+
+#analyzeBtn{
+    width:100%;
+    margin-top:20px;
+    padding:13px 20px;
+    border:0;
+    border-radius:8px;
+    background:var(--primary);
+    color:var(--white);
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s ease;
+}
+
+#analyzeBtn:hover{
+    background:var(--primary-dark);
+}
+
+#analyzeBtn:disabled{
+    opacity:.7;
+    cursor:not-allowed;
+}
+
+.error{
+    margin-top:15px;
+    color:var(--error);
+    font-size:14px;
+}
+
+/* ==============================
+   ABOUT SECTION
+============================== */
+
+.about{
+    padding:70px 20px;
+    background:var(--light);
+}
+
+.about-content{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+}
+
+.about h2{
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.about-content>p:not(.section-label){
+    max-width:750px;
+    margin:auto;
+    color:var(--text);
+    font-size:16px;
+    line-height:1.8;
+}
+
+.classes{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.classes span{
+    padding:7px 15px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    background:var(--white);
+    color:var(--primary-dark);
+    font-size:13px;
+    font-weight:600;
+}
+
+/* ==============================
+   DISCLAIMER
+============================== */
+
+.disclaimer{
+    max-width:900px;
+    margin:55px auto;
+    padding:25px 30px;
+    border-left:4px solid var(--cyan);
+    background:var(--white);
+    border-radius:8px;
+}
+
+.disclaimer h2{
+    font-size:20px;
+    margin-bottom:8px;
+}
+
+.disclaimer p{
+    color:var(--text);
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* ==============================
+   RESULT PAGE
+============================== */
+
+.result-section{
+    max-width:1050px;
+    margin:auto;
+    padding:60px 25px;
+}
+
+.result-header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.result-header h1{
+    font-size:36px;
+    margin-bottom:8px;
+}
+
+.result-header>p:not(.section-label){
+    color:var(--text);
+    font-size:14px;
+}
+
+.result-main{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    align-items:stretch;
+}
+
+/* ==============================
+   IMAGE CARD
+============================== */
+
+.image-card{
+    padding:28px;
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:12px;
+    text-align:center;
+}
+
+.image-card h2{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.result-image{
+    width:100%;
+    max-width:390px;
+    height:330px;
+    margin:auto;
+    object-fit:contain;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:#f7fafc;
+}
+
+/* ==============================
+   PREDICTION CARD
+============================== */
+
+.prediction-card{
+    padding:32px;
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.result-label{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1.2px;
+    margin-bottom:8px;
+}
+
+.prediction{
+    font-size:34px;
+    color:var(--dark);
+    margin-bottom:28px;
+}
+
+.confidence{
+    padding-top:18px;
+    border-top:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.confidence span{
+    color:var(--text);
+    font-size:14px;
+}
+
+.confidence strong{
+    color:var(--primary-dark);
+    font-size:18px;
+}
+
+.prediction-note{
+    margin-top:15px;
+    color:#718092;
+    font-size:12px;
+}
+
+/* ==============================
+   DISEASE INFORMATION
+============================== */
+
+.disease-card{
+    margin-top:25px;
+    padding:32px;
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+
+.disease-title{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:22px;
+}
+
+.disease-title img{
+    width:52px;
+    height:52px;
+    object-fit:contain;
+}
+
+.disease-title .section-label{
+    margin-bottom:3px;
+}
+
+.disease-title h2{
+    font-size:26px;
+}
+
+.disease-about{
+    color:var(--text);
+    font-size:15px;
+    line-height:1.8;
+    max-width:850px;
+}
+
+.symptoms{
+    margin-top:25px;
+    padding-top:20px;
+    border-top:1px solid var(--border);
+}
+
+.symptoms h3{
+    font-size:17px;
+    margin-bottom:7px;
+}
+
+.symptoms p{
+    color:var(--text);
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* ==============================
+   RESULT DISCLAIMER
+============================== */
+
+.result-disclaimer{
+    margin-top:25px;
+    padding:22px 25px;
+    background:#f8fbfd;
+    border-left:4px solid var(--cyan);
+    border-radius:8px;
+}
+
+.result-disclaimer h2{
+    font-size:18px;
+    margin-bottom:7px;
+}
+
+.result-disclaimer p{
+    color:var(--text);
+    font-size:13px;
+    line-height:1.7;
+}
+
+/* ==============================
+   RESULT BUTTON
+============================== */
+
+.result-action{
+    margin-top:30px;
+    text-align:center;
+}
+
+.analyze-again{
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:8px;
+    background:var(--primary);
+    color:var(--white);
+    font-size:14px;
+    font-weight:600;
+    transition:.2s ease;
+}
+
+.analyze-again:hover{
+    background:var(--primary-dark);
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer{
+    margin-top:50px;
+    padding:30px 20px;
+    background:var(--dark);
+    color:var(--white);
+    text-align:center;
+}
+
+.footer-brand{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.footer-brand img{
+    width:40px;
+    height:40px;
+    object-fit:contain;
+}
+
+.footer-brand span{
+    font-size:18px;
+    font-weight:700;
+}
+
+footer p{
+    color:#b8c5d1;
+    font-size:13px;
+}
+
+.copyright{
+    margin-top:8px;
+    font-size:12px;
+}
+
+/* ==============================
+   SMALL ANIMATIONS
+============================== */
+
+.upload-card,
+.image-card,
+.prediction-card,
+.disease-card,
+.disclaimer,
+.result-disclaimer{
+    animation:showCard .45s ease;
+}
+
+@keyframes showCard{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media(max-width:800px){
+
+    .navbar{
+        padding:12px 5%;
+    }
+
+    .hero{
+        padding:50px 25px;
+        flex-direction:column;
+        text-align:center;
+        gap:30px;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .hero-image{
+        width:230px;
+    }
+
+    .hero-image img{
+        width:210px;
+        height:210px;
+    }
+
+    .result-main{
+        grid-template-columns:1fr;
+    }
+
+    .result-image{
+        height:300px;
+    }
+
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media(max-width:550px){
+
+    .navbar{
+        min-height:70px;
+    }
+
+    .brand{
+        font-size:18px;
+    }
+
+    .brand img{
+        width:43px;
+        height:43px;
+    }
+
+    .nav-label{
+        display:none;
+    }
+
+    .hero{
+        padding:45px 20px;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .hero-text{
+        font-size:15px;
+    }
+
+    .upload-section{
+        padding:45px 15px;
+    }
+
+    .upload-card{
+        padding:25px 18px;
+    }
+
+    .upload-box{
+        min-height:220px;
+    }
+
+    .about{
+        padding:50px 20px;
+    }
+
+    .about h2{
+        font-size:25px;
+    }
+
+    .disclaimer{
+        margin:35px 20px;
+        padding:20px;
+    }
+
+    .result-section{
+        padding:45px 15px;
+    }
+
+    .result-header h1{
+        font-size:29px;
+    }
+
+    .image-card,
+    .prediction-card,
+    .disease-card{
+        padding:22px;
+    }
+
+    .result-image{
+        height:250px;
+    }
+
+    .prediction{
+        font-size:29px;
+    }
+
+    .disease-title h2{
+        font-size:22px;
+    }
+
+    .disease-title img{
+        width:45px;
+        height:45px;
+    }
+
+    footer{
+        margin-top:35px;
+    }
+
+}

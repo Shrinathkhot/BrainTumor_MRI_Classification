@@ -1,0 +1,296 @@
+
+# Brain Tumor MRI Classification using Deep Learning
+
+## Overview
+
+**BrainScan AI** is a deep learning-based application that classifies brain MRI images into four categories: **Glioma, Meningioma, Pituitary Tumor, and No Tumor**.
+
+The system uses **MobileNetV2 with Transfer Learning** to analyze MRI images and predict the corresponding category with a confidence score.
+
+A **Flask web application** allows users to upload an MRI image and view the prediction.
+
+This project is developed for educational and research purposes only and is not a medical diagnostic system.
+
+---
+
+# Features
+
+- Classify brain MRI images into four categories
+- MobileNetV2-based deep learning model
+- Transfer Learning and Fine-Tuning
+- Image preprocessing and augmentation
+- Flask-based web application
+- Prediction confidence score
+- Simple and user-friendly interface
+- Model evaluation using accuracy and F1-score
+
+---
+
+# Technology Stack
+
+## Programming
+
+- Python
+
+## Deep Learning
+
+- TensorFlow
+- Keras
+- MobileNetV2
+- Transfer Learning
+
+## Machine Learning
+
+- Scikit-learn
+
+## Image Processing
+
+- OpenCV
+- Pillow
+
+## Data Processing
+
+- NumPy
+
+## Visualization
+
+- Matplotlib
+- Seaborn
+
+## Web Development
+
+- Flask
+- HTML
+- CSS
+- JavaScript
+
+---
+
+# Dataset
+
+The project uses the **Brain Tumor MRI Dataset** from Kaggle.
+
+Dataset:
+
+https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset
+
+### Dataset Distribution
+
+| Class | Training | Testing |
+|---|---:|---:|
+| Glioma | 1,400 | 400 |
+| Meningioma | 1,400 | 400 |
+| Pituitary | 1,400 | 400 |
+| No Tumor | 1,400 | 400 |
+| **Total** | **5,600** | **1,600** |
+
+---
+
+# Project Structure
+
+```text
+BrainTumor_MRI_Classification/
+
+│
+├── NoteBook/
+│     MRI_Model(1).ipynb
+│
+├── screenshots/
+│
+├── static/
+│
+├── templates/
+│
+├── uploads/
+│
+├── app.py
+├── brain_tumor_model.keras
+├── requirements.txt
+├── .gitignore
+└── README.md
+````
+
+---
+
+# How the Project Works
+
+```text
+MRI Image
+    |
+    v
+Image Preprocessing
+    |
+    v
+Resize to 224 x 224
+    |
+    v
+MobileNetV2
+    |
+    v
+Transfer Learning
+    |
+    v
+Fine-Tuning
+    |
+    v
+Model Prediction
+    |
+    v
+Flask Web Application
+    |
+    v
+Result + Confidence Score
+```
+
+---
+
+# Model
+
+The project uses **MobileNetV2** with ImageNet pretrained weights.
+
+### Model Details
+
+```text
+Model: MobileNetV2
+Input Size: 224 x 224
+Classes: 4
+Technique: Transfer Learning
+Fine-Tuning: Yes
+```
+
+---
+
+# Results
+
+| Metric           | Result |
+| ---------------- | -----: |
+| Training Images  |  5,600 |
+| Testing Images   |  1,600 |
+| Classes          |      4 |
+| Test Accuracy    |    92% |
+| Overall F1-Score |   0.92 |
+
+The reported accuracy is based on the testing dataset used in this project and should not be interpreted as clinical accuracy.
+
+---
+
+# Installation
+
+## Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Shrinathkhot/BrainTumor_MRI_Classification.git
+```
+
+## Step 2: Open the Project
+
+```bash
+cd BrainTumor_MRI_Classification
+```
+
+## Step 3: Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+## Step 4: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# Run the Application
+
+```bash
+python app.py
+```
+
+Open:
+
+```text
+http://127.0.0.1:5000/
+```
+
+---
+
+# Using the Application
+
+1. Open the Flask application.
+2. Upload a brain MRI image.
+3. The image is preprocessed.
+4. The trained MobileNetV2 model analyzes the image.
+5. The predicted class is displayed.
+6. The confidence score is displayed with the result.
+
+---
+
+# Output
+
+The application provides:
+
+* MRI image preview
+* Predicted class
+* Confidence score
+* Basic information
+* Possible symptoms
+* Medical disclaimer
+
+---
+
+# Current Limitations
+
+* Supports the four classes available in the dataset.
+* Model performance depends on the training dataset.
+* The model has not been clinically validated.
+* Confidence scores do not guarantee correct predictions.
+* The system should not be used for medical diagnosis.
+
+---
+
+# Future Scope
+
+* Train using a larger and more diverse MRI dataset
+* Experiment with additional deep learning models
+* Add Grad-CAM for explainable AI
+* Improve model generalization
+* Deploy the application to the cloud
+* Perform clinical validation with medical experts
+
+---
+
+# Dataset Reference
+
+**Brain Tumor MRI Dataset - Kaggle**
+
+[https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset)
+
+---
+
+# Author
+
+**Shrinath Khot**
+
+B.Tech Computer Engineering
+2022-2026
+
+**Project:** BrainScan AI
+**Brain Tumor MRI Classification using Deep Learning**
+
+---
+
+# Medical Disclaimer
+
+This project is developed for educational and research purposes only.
+
+The predictions generated by BrainScan AI are not medical diagnoses and should not replace professional medical examination, diagnosis, or treatment.
+
+For medical concerns, consult a qualified healthcare professional.
